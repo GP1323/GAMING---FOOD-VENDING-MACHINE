@@ -1,0 +1,151 @@
+body {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom, #f0f8ff, #d6f0ff);
+  transition: background 0.5s;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* FLOATING ANIMATIONS */
+body::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.05) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  z-index: -1;
+  animation: moveBg 15s linear infinite;
+}
+
+@keyframes moveBg {
+  0% { background-position: 0 0; }
+  100% { background-position: 150px 150px; }
+}
+
+.screen {
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.5s ease-in-out;
+}
+
+.screen.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+h1, h2, h3, p {
+  margin: 10px 0;
+}
+
+.center-text { text-align: center; }
+.bold-text { font-weight: bold; font-size: 20px; }
+.funny-text { font-style: italic; color:#ff5722; }
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  background: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+  transform: scale(1.2) rotate(5deg);
+  background: #ff9800;
+}
+
+.color-buttons button, .game-buttons button, .payment-buttons button {
+  width: 120px;
+}
+
+#word {
+  font-size: 60px;
+  margin: 20px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+  justify-items: center;
+}
+
+.food {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.food img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.food:hover {
+  transform: translateY(-15px) rotate(-3deg);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.wheel {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 0 auto;
+  font-size: 24px;
+  line-height: 200px;
+  background: conic-gradient(red, yellow, green, blue, red);
+  transition: transform 2s ease-out;
+  cursor: pointer;
+}
+
+.backBtn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #888;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.backBtn:hover {
+  background: #555;
+  transform: scale(1.1);
+}
+
+/* INVOICE */
+.invoice {
+  background:#f5f5f5;
+  padding:15px;
+  border-radius:10px;
+  margin:10px auto;
+  width:80%;
+  text-align:left;
+}
+
+/* EXIT BUTTON */
+#exitScreen .exitBtn {
+  background: #e53935;
+  margin-left: 10px;
+}
+
+#exitScreen .exitBtn:hover {
+  background: #c62828;
+  transform: scale(1.1);
+}

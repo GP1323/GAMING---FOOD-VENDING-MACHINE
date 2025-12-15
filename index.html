@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PAY PLAY PARTY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen visible">
+  <h1>🎉 PAY PLAY PARTY 🎉</h1>
+  <p class="center-text funny-text">Have fun, win points, eat snacks!</p>
+  <button onclick="gotoPayment()">Start Playing</button>
+</div>
+
+<!-- PAYMENT SCREEN -->
+<div id="paymentScreen" class="screen hidden">
+  <button class="backBtn" onclick="goBack('startScreen')">⬅ Back</button>
+  <h1>🎮 Select Amount to Play</h1>
+  <p class="funny-text">Pay what you want, play what you can!</p>
+  <div class="payment-buttons">
+    <button onclick="selectPayment(30)">₹30</button>
+    <button onclick="selectPayment(50)">₹50</button>
+    <button onclick="selectPayment(100)">₹100</button>
+  </div>
+  <hr>
+  <h3>Optional Membership</h3>
+  <button onclick="gotoMembership()">💳 Buy Membership ₹500</button>
+  <p id="memberStatus"></p>
+</div>
+
+<!-- MEMBERSHIP SIGN IN / SIGN UP -->
+<div id="membershipScreen" class="screen hidden">
+  <button class="backBtn" onclick="goBack('paymentScreen')">⬅ Back</button>
+  <h1>Membership Portal</h1>
+  <button onclick="signUp()">Sign Up & Activate</button>
+  <button onclick="signIn()">Sign In</button>
+</div>
+
+<!-- GAME SELECTION -->
+<div id="gameSelectScreen" class="screen hidden">
+  <h2>🎮 Choose a Game</h2>
+  <div class="game-buttons">
+    <button onclick="startColourGame()">🎨 Colour Confusion</button>
+    <button onclick="startSpinGame()">🎡 Spin Wheel</button>
+    <button onclick="startQuizGame()">🧠 Quiz</button>
+  </div>
+</div>
+
+<!-- COLOUR GAME -->
+<div id="colourGameScreen" class="screen hidden">
+  <button class="backBtn" onclick="startGameSelect()">⬅ Back</button>
+  <h2>Colour Confusion</h2>
+  <h1 id="word">RED</h1>
+  <div class="color-buttons">
+    <button onclick="checkColourAnswer('red')">RED</button>
+    <button onclick="checkColourAnswer('green')">GREEN</button>
+    <button onclick="checkColourAnswer('blue')">BLUE</button>
+    <button onclick="checkColourAnswer('yellow')">YELLOW</button>
+  </div>
+  <p>Time: <span id="time">30</span>s</p>
+  <p>Score: <span id="score">0</span></p>
+  <p class="funny-text">Watch out for tricky words! 😎</p>
+</div>
+
+<!-- SPIN WHEEL -->
+<div id="spinScreen" class="screen hidden">
+  <button class="backBtn" onclick="startGameSelect()">⬅ Back</button>
+  <h2>🎡 Spin Wheel</h2>
+  <div id="wheel" class="wheel">🎯 SPIN</div>
+  <button onclick="spinWheel()">Spin!</button>
+  <p>Points won: <span id="spinPoints">0</span></p>
+  <p class="funny-text">1 spin only! Make it count! 😏</p>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="screen hidden">
+  <button class="backBtn" onclick="startGameSelect()">⬅ Back</button>
+  <h2>🧠 Quiz</h2>
+  <p id="quizQuestion"></p>
+  <div id="quizOptions"></div>
+  <p class="funny-text">CAUTION: Questions might trick your brain! 🧠</p>
+</div>
+
+<!-- VENDING MACHINE -->
+<div id="vendingScreen" class="screen hidden">
+  <button class="backBtn" onclick="startGameSelect()">⬅ Back</button>
+  <h2>🧃 Vending Machine</h2>
+  <p>Balance: ₹<span id="balance">0</span></p>
+  <div id="foodContainer" class="food-grid"></div>
+  <p>Remaining: ₹<span id="remaining">0</span></p>
+  <button onclick="proceedCollect()">✅ Collect Items</button>
+</div>
+
+<!-- EXIT SCREEN -->
+<div id="exitScreen" class="screen hidden">
+  <h2>🍔 Thank You for Playing!</h2>
+  <p class="center-text bold-text">🎉 Come back soon to PLAY, WIN & EAT again! 🎉</p>
+  <div id="collectedItems" class="food-grid"></div>
+  <div id="invoice" class="invoice"></div>
+  <button onclick="restartGame()">🔁 Play Again</button>
+  <button class="exitBtn" onclick="exitGame()">❌ Exit</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
